@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des spécialités</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(118,75,162,0.3);
+        }
+
+        .specialty-list {
+            list-style: none;
+        }
+
+        .specialty-list li {
+            margin-bottom: 12px;
+        }
+
+        .specialty-list li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f7f7fc;
+            padding: 18px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #374151;
+            font-weight: 600;
+            border-left: 4px solid #764ba2;
+            transition: 0.3s;
+        }
+
+        .specialty-list li a:hover {
+            background: #eeeaff;
+            transform: translateX(5px);
+            color: #764ba2;
+        }
+
+        .arrow {
+            color: #764ba2;
+            font-size: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            background: #f7f7fc;
+            color: #718096;
+            border-radius: 10px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div>
+                <h1>🎓 Liste des spécialités</h1>
+                <p class="subtitle">Consultez toutes les spécialités disponibles</p>
+            </div>
+
+            <a href="{% url 'createSpecialty' %}" class="add-btn">
+                + Ajouter une spécialité
+            </a>
+        </div>
+
+        <ul class="specialty-list">
+
+            {% for s in specialties %}
+                <li>
+                    <a href="{% url 'details_specialty' s.pk %}">
+                        <span>{{ s.name }}</span>
+                        <span class="arrow">→</span>
+                    </a>
+                </li>
+
+            {% empty %}
+
+                <li class="empty">
+                    <div class="empty-icon">📂</div>
+                    <p>Aucune spécialité disponible.</p>
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</body>
+</html>

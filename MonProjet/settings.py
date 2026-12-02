@@ -56,7 +56,7 @@ ROOT_URLCONF = 'MonProjet.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'AccountApp' / 'Template'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
