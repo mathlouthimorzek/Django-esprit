@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendez-vous | MediCare</title>
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7fb;
+            color: #193b53;
+        }
+
+        .navbar {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 3px 15px rgba(20, 60, 90, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #087f8c;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: #e1f7f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-label {
+            color: #78909c;
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #087f8c, #16a6a1);
+            color: white;
+            padding: 38px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d8f5f2;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: 0.8;
+        }
+
+        .content-card {
+            background: white;
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(20, 60, 90, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: #193b53;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #90a4ae;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            background: #e1f7f5;
+            color: #087f8c;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .back-btn:hover {
+            background: #087f8c;
+            color: white;
+        }
+
+        .rdv-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .rdv-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: #f7fbfc;
+            border: 1px solid #e6f0f2;
+            padding: 18px 20px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .rdv-item:hover {
+            border-color: #16a6a1;
+            box-shadow: 0 6px 15px rgba(22, 166, 161, 0.09);
+        }
+
+        .rdv-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .rdv-icon {
+            width: 42px;
+            height: 42px;
+            background: #e1f7f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .rdv-title {
+            font-weight: 700;
+            color: #193b53;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .rdv-meta {
+            font-size: 13px;
+            color: #607d8b;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e1f7f5;
+            color: #087f8c;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #78909c;
+            background: #f7fbfc;
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aadb7;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .welcome {
+                padding: 27px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 48px;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .rdv-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            MediCare
+        </div>
+        <div class="nav-label">Espace de gestion médicale</div>
+    </nav>
+
+    <main class="main">
+
+        <section class="welcome">
+            <div>
+                <h1>Liste des rendez-vous{% if patient %} — {{ patient.username }}{% endif %}</h1>
+                <p>Consultez les rendez-vous planifiés pour ce patient.</p>
+            </div>
+            <div class="welcome-icon">📅</div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Rendez-vous du patient</h2>
+                    <p>Détails, date et statut de chaque rendez-vous.</p>
+                </div>
+
+                <a href="{% url 'listepatients' %}" class="back-btn">
+                    ← Retour aux patients
+                </a>
+            </div>
+
+            <ul class="rdv-list">
+                {% for rdv in listerendezvous %}
+                    <li class="rdv-item">
+                        <div class="rdv-main">
+                            <span class="rdv-icon">🩺</span>
+                            <div>
+                                <div class="rdv-title">{{ rdv.reason }}</div>
+                                <div class="rdv-meta">
+                                    {{ rdv.appointment_date }} • Dr. {{ rdv.doctor }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="status-badge">
+                            {{ rdv.get_status_display|default:rdv.status }}
+                        </span>
+                    </li>
+                {% empty %}
+                    <li class="empty">
+                        <div class="empty-icon">📋</div>
+                        <h3>Aucun rendez-vous pour ce patient.</h3>
+                        <p>Aucun rendez-vous n'est enregistré pour le moment.</p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 MediCare - Système de gestion médicale
+    </footer>
+
+</body>
+</html>

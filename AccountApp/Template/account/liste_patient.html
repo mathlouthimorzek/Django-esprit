@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients | MediCare</title>
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7fb;
+            color: #193b53;
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 8%;
+            box-shadow: 0 3px 15px rgba(20, 60, 90, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #087f8c;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: #e1f7f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .welcome-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: #31556a;
+            background: #f2f7fb;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .logout-btn {
+            background: #ffe8e8;
+            color: #d93636;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: #d93636;
+            color: white;
+        }
+
+        .nav-label {
+            color: #78909c;
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #087f8c, #16a6a1);
+            color: white;
+            padding: 38px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d8f5f2;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: 0.8;
+        }
+
+        .content-card {
+            background: white;
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(20, 60, 90, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: #193b53;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #90a4ae;
+            margin-top: 5px;
+        }
+
+        .patient-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .patient-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #f7fbfc;
+            border: 1px solid #e6f0f2;
+            padding: 14px 18px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .patient-item:hover {
+            border-color: #16a6a1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(22, 166, 161, 0.09);
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #31556a;
+            min-width: 0;
+        }
+
+        .patient-icon {
+            width: 40px;
+            height: 40px;
+            background: #e1f7f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .rdv-btn {
+            background: #e1f7f5;
+            color: #087f8c;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .rdv-btn:hover {
+            background: #087f8c;
+            color: white;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            color: #78909c;
+            background: #f7fbfc;
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aadb7;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .welcome {
+                padding: 27px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 48px;
+            }
+
+            .patient-list {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .patient-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .rdv-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            MediCare
+        </div>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span class="welcome-user">Welcome {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <span class="nav-label">Espace de gestion médicale</span>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <section class="welcome">
+            <div>
+                <h1>Liste des patients</h1>
+                <p>Consultez les patients et accédez à leurs rendez-vous.</p>
+            </div>
+            <div class="welcome-icon">🧑‍⚕️</div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Nos patients</h2>
+                    <p>Cliquez sur « Ses rendez-vous » pour voir l'historique d'un patient.</p>
+                </div>
+            </div>
+
+            <ul class="patient-list">
+                {% for d in patients %}
+                    <li class="patient-item">
+                        <span class="patient-info">
+                            <span class="patient-icon">👤</span>
+                            {{ d.username }}
+                        </span>
+
+                        <a href="{% url 'listeRendezVousByPatient' d.id %}" class="rdv-btn">
+                            Ses rendez-vous →
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="empty">
+                        <div class="empty-icon">📋</div>
+                        <h3>Aucun patient trouvé.</h3>
+                        <p>Aucun dossier patient n'est disponible pour le moment.</p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 MediCare - Système de gestion médicale
+    </footer>
+
+</body>
+</html>

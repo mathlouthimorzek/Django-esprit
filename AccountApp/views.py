@@ -1,10 +1,12 @@
-from django.views.generic import ListView
+from django.views.generic import DeleteView, ListView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404, HttpResponse
-from django.shortcuts import render
-from django.views.generic import CreateView
+from django.shortcuts import get_object_or_404, render
+from django.views.generic import CreateView, UpdateView
 from django.urls import reverse_lazy
 
-from .models import Specialty
+from AppointmentApp.models import Appointment
+from .models import Patient, Specialty
 
 class ListSpecialtyView(ListView):
     model = Specialty
@@ -27,6 +29,40 @@ def DetailsSpecialty(request, id):
         'account/details_specialty.html',
         {'specialty': specialty})
 
+class UpdateSpecialtyView(UpdateView):
+    model = Specialty
+    fields = ['name']
+    template_name = 'account/form.html'
+    success_url = reverse_lazy('list_specialties')
 
+class DeleteSpecialtyView(DeleteView):
+    model = Specialty
+    template_name = 'account/confirm_delete.html'
+    success_url = reverse_lazy('list_specialties')
+
+class ListPatient(LoginRequiredMixin, ListView):
+    model = Patient
+    template_name = 'account/liste_patient.html'
+    context_object_name = 'patients'
+class MesRdvs(LoginRequiredMixin, ListView):
+    context_object_name = 'listerendezvous'
+    template_name = 'account/liste_rendezvous.html'
+
+    def get_queryset(self):
+        self.patient = get_object_or_404(
+            Patient, pk=self.kwargs['user_id'])
+
+        return Appointment.objects.filter(
+patient=self.patient).select_related('doctor')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['patient'] = self.patient
+        return context
+
+class ListPatient(LoginRequiredMixin, ListView):
+    model = Patient
+    template_name = 'account/liste_patient.html'
+    context_object_name = 'patients'
+   
 def Home(request, name):
     return HttpResponse(f'Hello, {name}!')
