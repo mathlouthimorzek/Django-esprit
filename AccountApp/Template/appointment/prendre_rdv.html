@@ -1,0 +1,40 @@
+
+{% extends 'appointment/base.html' %}
+{% block title %}Nouveau rendez-vous | MediCare{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <div>
+        <h1>Prendre un rendez-vous</h1>
+        <p>Remplissez le formulaire pour planifier une consultation.</p>
+    </div>
+    <div class="welcome-icon">🗓️</div>
+</section>
+
+<section class="content-card">
+
+    <div class="section-header">
+        <h2>Nouveau rendez-vous</h2>
+        <p>Patient : {{ patient.username }}</p>
+    </div>
+
+    <form method="POST" class="form-card">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            ✓ Confirmer le rendez-vous
+        </button>
+
+        <a href="{% url 'liste_rdv' %}" class="btn btn-secondary">
+            Annuler
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

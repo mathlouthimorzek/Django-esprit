@@ -1,0 +1,548 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | MediCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7fb;
+            color: #193b53;
+        }
+
+        .navbar {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 3px 15px rgba(20,60,90,.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #087f8c;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: #e1f7f5;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .nav-label {
+            color: #78909c;
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 600px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #90a4ae;
+            font-size: 14px;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 7px 30px rgba(20,60,90,.06);
+        }
+
+        .register-header {
+            background: linear-gradient(120deg,#087f8c,#16a6a1);
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+        }
+
+        .register-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,.18);
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+        }
+
+        .register-header h2 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .register-header p {
+            color: #d8f5f2;
+            font-size: 13px;
+        }
+
+        .register-content {
+            padding: 35px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #78909c;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e8f0f2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(120deg,#087f8c,#16a6a1);
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .step-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .step-description {
+            color: #90a4ae;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-step {
+            display: none;
+            min-height: 190px;
+            animation: appear .3s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateX(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-step p {
+            margin-bottom: 15px;
+        }
+
+        .form-step label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #193b53;
+        }
+
+        .form-step input:not([type="checkbox"]):not([type="radio"]),
+        .form-step select,
+        .form-step textarea {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #dce8ec;
+            border-radius: 11px;
+            background: #f7fbfc;
+            color: #193b53;
+            font-size: 14px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-step input:focus,
+        .form-step select:focus,
+        .form-step textarea:focus {
+            border-color: #16a6a1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(22,166,161,.10);
+        }
+
+        .form-step input::placeholder {
+            color: #a8b8c0;
+        }
+
+        .errorlist {
+            color: #d9534f;
+            font-size: 12px;
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .field-info {
+            background: #f0f9fa;
+            border: 1px solid #d7eeee;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 18px;
+        }
+
+        .field-info h4 {
+            color: #087f8c;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .field-info ul {
+            list-style: none;
+        }
+
+        .field-info li {
+            color: #607d8b;
+            font-size: 12px;
+            line-height: 1.8;
+            display: flex;
+            gap: 8px;
+        }
+
+        .field-info li span {
+            color: #16a6a1;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+            border-top: 1px solid #edf2f5;
+            padding-top: 25px;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(120deg,#087f8c,#16a6a1);
+            color: white;
+            margin-left: auto;
+        }
+
+        .btn-prev {
+            background: #e1f7f5;
+            color: #087f8c;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-section {
+            text-align: center;
+            border-top: 1px solid #edf2f5;
+            padding-top: 22px;
+            margin-top: 25px;
+            color: #78909c;
+            font-size: 13px;
+        }
+
+        .login-section a {
+            color: #087f8c;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aadb7;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width:550px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .register-content {
+                padding: 23px;
+            }
+
+            .register-header {
+                padding: 22px;
+            }
+
+            .register-header h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        MediCare
+    </div>
+    <div class="nav-label">Espace de gestion médicale</div>
+</nav>
+
+<main class="main">
+
+    <div class="page-heading">
+        <h1>Créer un compte</h1>
+        <p>Rejoignez MediCare et créez votre espace patient.</p>
+    </div>
+
+    <div class="register-card">
+
+        <div class="register-header">
+            <div class="register-icon">👤</div>
+            <div>
+                <h2>Inscription Patient</h2>
+                <p>Suivez les étapes pour créer votre compte.</p>
+            </div>
+        </div>
+
+        <div class="register-content">
+
+            <div class="progress-info">
+                <span id="stepLabel">Étape 1</span>
+                <span id="stepNumber">1 / 1</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <h3 class="step-title" id="stepHeading"></h3>
+            <p class="step-description" id="stepDescription"></p>
+
+            <form method="POST" id="registerForm">
+                {% csrf_token %}
+
+                <div id="djangoFields">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="navigation">
+                    <button type="button" class="btn btn-prev"
+                            id="prevBtn" onclick="previousStep()">
+                        ← Précédent
+                    </button>
+
+                    <button type="button" class="btn btn-next"
+                            id="nextBtn" onclick="nextStep()">
+                        Suivant →
+                    </button>
+
+                    <button type="submit" class="btn btn-submit"
+                            id="submitBtn">
+                        ✓ Créer mon compte
+                    </button>
+                </div>
+            </form>
+
+            <div class="login-section">
+                Déjà inscrit ?
+                <a href="{% url 'login' %}">Se connecter →</a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 MediCare - Système de gestion médicale
+</footer>
+
+<script>
+    const fieldsContainer = document.getElementById('djangoFields');
+
+    const paragraphs = Array.from(fieldsContainer.querySelectorAll('p'));
+
+    const validParagraphs = paragraphs.filter(p =>
+        p.querySelector('input:not([type="hidden"]), select, textarea')
+    );
+
+    const passwordParagraphs = validParagraphs.filter(p =>
+        p.querySelector('input[type="password"]')
+    );
+
+    const otherParagraphs = validParagraphs.filter(p =>
+        !passwordParagraphs.includes(p)
+    );
+
+    const steps = [];
+
+    otherParagraphs.forEach(p => {
+        const step = document.createElement('div');
+        step.className = 'form-step';
+        p.parentNode.insertBefore(step, p);
+        step.appendChild(p);
+        steps.push(step);
+    });
+
+    if (passwordParagraphs.length > 0) {
+        const passwordStep = document.createElement('div');
+        passwordStep.className = 'form-step';
+
+        passwordParagraphs.forEach(p => {
+            passwordStep.appendChild(p);
+        });
+
+        const info = document.createElement('div');
+        info.className = 'field-info';
+        info.innerHTML = `
+            <h4>🔐 Password Requirements</h4>
+            <ul>
+                <li><span>✓</span> Your password can't be too similar to your personal information.</li>
+                <li><span>✓</span> Your password must contain at least 8 characters.</li>
+                <li><span>✓</span> Your password can't be a commonly used password.</li>
+                <li><span>✓</span> Your password can't be entirely numeric.</li>
+            </ul>
+        `;
+
+        passwordStep.appendChild(info);
+        fieldsContainer.appendChild(passwordStep);
+        steps.push(passwordStep);
+    }
+
+    let currentStep = 0;
+
+    function showStep(index) {
+        steps.forEach((step, i) => {
+            step.classList.toggle('active', i === index);
+        });
+
+        const total = steps.length;
+
+        document.getElementById('stepLabel').textContent =
+            'Étape ' + (index + 1);
+
+        document.getElementById('stepNumber').textContent =
+            (index + 1) + ' / ' + total;
+
+        document.getElementById('progressFill').style.width =
+            ((index + 1) / total * 100) + '%';
+
+        const isPasswordStep = steps[index].querySelector(
+            'input[type="password"]'
+        );
+
+        document.getElementById('stepHeading').textContent =
+            isPasswordStep ? 'Sécurité du compte' : 'Informations personnelles';
+
+        document.getElementById('stepDescription').textContent =
+            isPasswordStep
+            ? 'Choisissez un mot de passe sécurisé pour protéger votre compte.'
+            : 'Complétez les informations demandées pour continuer.';
+
+        document.getElementById('prevBtn').style.display =
+            index === 0 ? 'none' : 'inline-block';
+
+        document.getElementById('nextBtn').style.display =
+            index === total - 1 ? 'none' : 'inline-block';
+
+        document.getElementById('submitBtn').style.display =
+            index === total - 1 ? 'inline-block' : 'none';
+    }
+
+    function validateCurrentStep() {
+        const inputs = steps[currentStep].querySelectorAll(
+            'input:not([type="hidden"]), select, textarea'
+        );
+
+        for (const input of inputs) {
+            if (!input.checkValidity()) {
+                input.reportValidity();
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function nextStep() {
+        if (!validateCurrentStep()) return;
+
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    }
+
+    function previousStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    }
+
+    const errorIndex = steps.findIndex(step =>
+        step.querySelector('.errorlist')
+    );
+
+    if (errorIndex !== -1) {
+        currentStep = errorIndex;
+    }
+
+    if (steps.length > 0) {
+        showStep(currentStep);
+    }
+</script>
+
+</body>
+</html>
+```

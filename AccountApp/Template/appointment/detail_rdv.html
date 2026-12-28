@@ -1,0 +1,86 @@
+
+{% extends 'appointment/base.html' %}
+
+{% block title %}Détails du rendez-vous | MediCare{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <div>
+        <h1>Détails du rendez-vous</h1>
+        <p>Consultez les informations du dossier médical.</p>
+    </div>
+    <div class="welcome-icon">🩺</div>
+</section>
+
+<section class="content-card">
+
+    <div class="section-header">
+        <h2>Informations du rendez-vous</h2>
+        <p>Numéro du rendez-vous : #{{ rdv.pk }}</p>
+    </div>
+
+    <div class="detail-row">
+        <strong>Patient :</strong>
+        {{ rdv.patient }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Médecin :</strong>
+        {{ rdv.doctor }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Date :</strong>
+        {{ rdv.appointment_date|date:"d/m/Y H:i" }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Durée :</strong>
+        {{ rdv.duration_minutes }} minutes
+    </div>
+
+    <div class="detail-row">
+        <strong>Motif :</strong>
+        {{ rdv.reason }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Statut :</strong>
+
+        {% if rdv.status == 'PENDING' %}
+            <span class="status pending">
+                {{ rdv.get_status_display }}
+            </span>
+        {% elif rdv.status == 'CONFIRMED' %}
+            <span class="status confirmed">
+                {{ rdv.get_status_display }}
+            </span>
+        {% else %}
+            <span class="status cancelled">
+                {{ rdv.get_status_display }}
+            </span>
+        {% endif %}
+    </div>
+
+    <div class="detail-row">
+        <strong>Ordonnance :</strong>
+
+        {% if rdv.prescription %}
+            <a href="{{ rdv.prescription.url }}" target="_blank">
+                Consulter l'ordonnance PDF
+            </a>
+        {% else %}
+            Aucune ordonnance
+        {% endif %}
+    </div>
+
+    <br>
+
+    <a href="{% url 'liste_rdv' %}" class="btn btn-secondary">
+        ← Retour à la liste
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediCare{% endblock %}</title>
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f7fb;
+            color: #193b53;
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 8%;
+            box-shadow: 0 3px 15px rgba(20,60,90,.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #087f8c;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: #e1f7f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .welcome-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: #31556a;
+            background: #f2f7fb;
+            padding: 9px 14px;
+            border-radius: 10px;
+        }
+
+        .logout-btn {
+            background: #ffe8e8;
+            color: #d93636;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #d93636;
+            color: white;
+        }
+
+        .main {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #087f8c, #16a6a1);
+            color: white;
+            padding: 38px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 12px 30px rgba(8,127,140,.15);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d8f5f2;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+        }
+
+        .content-card {
+            background: white;
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(20,60,90,.05);
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: #193b53;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #90a4ae;
+            margin-top: 6px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #e1f7f5;
+            color: #087f8c;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #edf2f5;
+            font-size: 14px;
+            color: #31556a;
+        }
+
+        tr:hover td {
+            background: #f7fbfc;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: #087f8c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #065f68;
+        }
+
+        .btn-secondary {
+            background: #e1f7f5;
+            color: #087f8c;
+        }
+
+        .btn-secondary:hover {
+            background: #087f8c;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ffe8e8;
+            color: #d93636;
+        }
+
+        .btn-danger:hover {
+            background: #d93636;
+            color: white;
+        }
+
+        .btn-success {
+            background: #e4f8eb;
+            color: #21864b;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pending {
+            background: #fff4d6;
+            color: #a87500;
+        }
+
+        .confirmed {
+            background: #e4f8eb;
+            color: #21864b;
+        }
+
+        .cancelled {
+            background: #ffe8e8;
+            color: #d93636;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #31556a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea,
+        .form-card input,
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce8ed;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: #f7fbfc;
+            color: #193b53;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #16a6a1;
+        }
+
+        .form-card p {
+            margin-bottom: 18px;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-card ul.errorlist {
+            color: #d93636;
+            margin-bottom: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #78909c;
+            background: #f7fbfc;
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .detail-row {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #f7fbfc;
+            border: 1px solid #e6f0f2;
+            border-radius: 11px;
+        }
+
+        .detail-row strong {
+            color: #087f8c;
+            display: inline-block;
+            min-width: 140px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aadb7;
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 45px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        MediCare
+    </div>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <span class="welcome-user">
+                Welcome {{ user.username }}
+            </span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout-btn" type="submit">Logout</button>
+            </form>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="main">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    © 2026 MediCare - Système de gestion médicale
+</footer>
+
+</body>
+</html>

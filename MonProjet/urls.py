@@ -32,4 +32,5 @@ urlpatterns = [
         name='account_list_specialties',
     ),
     path('', include('AccountApp.urls')),
+    path('rdv/', include('AppointmentApp.urls')),
 ]

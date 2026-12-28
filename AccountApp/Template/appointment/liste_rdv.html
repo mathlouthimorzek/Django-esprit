@@ -1,0 +1,84 @@
+
+{% extends 'appointment/base.html' %}
+{% block title %}Rendez-vous | MediCare{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <div>
+        <h1>Liste des rendez-vous</h1>
+        <p>Consultez et gérez les rendez-vous médicaux.</p>
+    </div>
+    <div class="welcome-icon">📅</div>
+</section>
+
+<section class="content-card">
+
+    <div class="section-header">
+        <h2>Nos rendez-vous</h2>
+        <p>Liste complète des rendez-vous enregistrés.</p>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Médecin</th>
+                    <th>Patient</th>
+                    <th>Durée</th>
+                    <th>Statut</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rdv in rdvs %}
+                <tr>
+                    <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                    <td>{{ rdv.doctor }}</td>
+                    <td>{{ rdv.patient }}</td>
+                    <td>{{ rdv.duration_minutes }} min</td>
+
+                    <td>
+                        {% if rdv.status == 'PENDING' %}
+                            <span class="status pending">
+                                {{ rdv.get_status_display }}
+                            </span>
+                        {% elif rdv.status == 'CONFIRMED' %}
+                            <span class="status confirmed">
+                                {{ rdv.get_status_display }}
+                            </span>
+                        {% else %}
+                            <span class="status cancelled">
+                                {{ rdv.get_status_display }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'detail_rdv' rdv.pk %}"
+                           class="btn btn-secondary">
+                            Détails
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty">
+                            <div class="empty-icon">📋</div>
+                            <h3>Aucun rendez-vous trouvé.</h3>
+                            <p>Aucun rendez-vous disponible.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
